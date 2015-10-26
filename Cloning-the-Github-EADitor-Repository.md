@@ -7,4 +7,6 @@ The EADitor Github repository must be cloned onto the server and a symlink place
 1. Navigate to eaditor/solr-home/4.10 and create a 'data' folder. Change the owner of this folder to tomcat7:tomcat7, e.g., `sudo chown -R tomcat7:tomcat7 /usr/local/projects/eaditor/solr-home/4.10/data` so that Solr can read and write to it. Substitute the folder name as necessary.
 
 After following these instructions (and the steps that follow for deploying eXist, Solr, and establishing Tomcat authentication), the home page of the public user interface will be available at http://servername:8080/orbeon/eaditor/ and the admin panel will be available at http://servername:8080/orbeon/eaditor/admin/
+
+**Note:** The folder name within solr-home corresponds to the Solr version. There may be minor differences in the schema.xml and solrconfig.xml file between versions.
     
