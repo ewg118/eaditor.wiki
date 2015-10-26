@@ -42,7 +42,9 @@ By default, the BASIC authentication method is enabled in Orbeon, which means a 
     <login-config>
             <auth-method>FORM</auth-method>
             <form-login-config>
-                    <form-login-page>/numishare/login</form-login-page>
-                    <form-error-page>/numishare/login-failed</form-error-page>
+                    <form-login-page>/eaditor/login</form-login-page>
+                    <form-error-page>/eaditor/login-failed</form-error-page>
             </form-login-config>
     </login-config>
+
+The /eaditor/login and /eaditor/login-failed paths above are defined in the EADitor Page Flow Controller (page-flow.xml) in the root installation directory.
