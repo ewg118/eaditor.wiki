@@ -9,7 +9,7 @@ The following instructions are for modern versions of Solr that run as a separat
 1. Unzip to the filesystem and follow Solr's [documentation](https://solr.apache.org/guide/solr/latest/deployment-guide/taking-solr-to-production.html) to establish Solr as a start-up web service on the server, which by default will install Solr to /opt/solr and will create /var/solr as a separate directory for indexed data.
 1. In **Solr 9.x** Solr needs write access to directories that are symlinked in $SOLR_HOME. Edit `vi /etc/default/solr.in.sh` and set `SOLR_SECURITY_MANAGER_ENABLED=false` (and comment the line). Restart Solr after making the change.
 
-## Create Numishare Solr Core
+## Create EADitor Solr Core
 1. Make Solr folders in EADitor writeable by the user bound to the Solr web service: `sudo chown -R solr:solr /usr/local/projects/eaditor/solr-home/1.7/`
 1. Navigate to `/var/solr/data` and create a symlink in order to create a core for EADitor: `ln -s /usr/local/projects/eaditor/solr-home/1.7/ numishare`
 1. Log into the Solr administrative panel, http://servername:8983, and navigate to the Core Admin Tab. Create a new core named `eaditor` with an instanceDir of `eaditor`, a dataDir of `data` (relative path to the instanceDir), config of `solrconfig.xml` and schema of `schema.xml`.
