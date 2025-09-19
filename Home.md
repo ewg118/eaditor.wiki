@@ -1,7 +1,7 @@
 This wiki provides documentation for deploying and extending EADitor.
 
 # Deployment
-The application can be deployed on any platform, but a stable Linux server distribution with a well-maintained package manager is recommended. Since the Harvester test server is Ubuntu 14.04 LTS, the following instructions are specific to deploying in Ubuntu, but the steps apply generally to any platform capable of running the Apache Tomcat servlet container.
+The application can be deployed on any platform, but a stable Linux server distribution with a well-maintained package manager is recommended. Since EADitor is deployed on the ANS servers running Ubuntu 24.04 LTS, the following instructions are specific to deploying in Ubuntu, but the steps apply generally to any platform capable of running the Apache Tomcat servlet container. 
 
 1. [Installing Tomcat](https://github.com/ewg118/eaditor/wiki/Installing-Tomcat)
 1. [Deploying Orbeon](https://github.com/ewg118/eaditor/wiki/Deploying-Orbeon)
