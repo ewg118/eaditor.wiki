@@ -11,6 +11,6 @@ The following instructions are for modern versions of Solr that run as a separat
 
 ## Create EADitor Solr Core
 1. Make Solr folders in EADitor writeable by the user bound to the Solr web service: `sudo chown -R solr:solr /usr/local/projects/eaditor/solr-home/1.7/`
-1. Navigate to `/var/solr/data` and create a symlink in order to create a core for EADitor: `ln -s /usr/local/projects/eaditor/solr-home/1.7/ numishare`
+1. Navigate to `/var/solr/data` and create a symlink in order to create a core for EADitor: `ln -s /usr/local/projects/eaditor/solr-home/1.7/ eaditor`
 1. Log into the Solr administrative panel, http://servername:8983, and navigate to the Core Admin Tab. Create a new core named `eaditor` with an instanceDir of `eaditor`, a dataDir of `data` (relative path to the instanceDir), config of `solrconfig.xml` and schema of `schema.xml`.
 1. This will now activate a core for EADitor accessible at http://servername:8983/solr/eaditor/, which should be updated in the config/settings for EADitor projects.
