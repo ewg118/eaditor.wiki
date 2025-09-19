@@ -11,7 +11,7 @@ $TOMCAT_HOME = `/var/lib/tomcat10`
 Several minor configurations need to be applied to Orbeon.
 * Allow symlinks within the Orbeon webapp directory structure:
   * Create orbeon.xml in $TOMCAT_HOME/conf/Catalina/localhost
-  * **In Tomcat 10**: `<Context path="/orbeon" docBase="/var/lib/tomcat10/webapps/orbeon"><Resources allowLinking="true" /></Context>`
+  * **Insert XML**: `<Context path="/orbeon" docBase="/var/lib/tomcat10/webapps/orbeon"><Resources allowLinking="true" /></Context>`
   * Save the file.
   * Ensure the file is readable by tomcat, e.g., `chown tomcat:tomcat orbeon.xml`
 * Restore two jar files that are necessary for performing XQuery on eXist-db.
