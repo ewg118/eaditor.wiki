@@ -1,19 +1,19 @@
 The administrative portion of EADitor should be closed off to non-authenticated users. We will want to create an new administrative group and user(s) that can access the /eaditor/admin portion of the application. The instructions follow Tomcat authentication.
 
 ## Create a Tomcat User for EADitor Admin
-Edit `/var/lib/tomcat7/conf/tomcat-users.xml` and follow the commented out example in the file. Within the tomcat-users element, we want to create a new role `<role rolename="eaditor-admin"/>` and at least one new user with a matching role, e.g., `<user username="admin" password="" roles="eaditor-admin"/>`. By default, the passwords are stored in plain text within this file, but Tomcat authentication can be calibrated to use SHA-2 encoded passwords.
+Edit `/var/lib/tomcat10/conf/tomcat-users.xml` and follow the commented out example in the file. Within the tomcat-users element, we want to create a new role `<role rolename="eaditor-admin"/>` and at least one new user with a matching role, e.g., `<user username="admin" password="" roles="eaditor-admin"/>`. By default, the passwords are stored in plain text within this file, but Tomcat authentication can be calibrated to use SHA-256 encoded passwords.
 
 There may be multiple users belonging to the eaditor-admin group. This group has the authorization to create new projects in EADitor, associating other Tomcat groups with collection names in the eXist XML database. Typically, the group name should match the eXist-db collection name. If the EADitor installation is serving as a multi-institutional archival aggregation system, then it is recommended that the collection and group names correspond to institutional MARC code.
 
 ## Create additional project-based Tomcat users
 Follow the directions above for creating new users and groups for each additional project in EADitor. For example, users with access to editing and publication for ANS-contributed finding aids in an archival consortium belong to the following Tomcat group and user: `<role rolename="nnan"/>` and `<user username="nnan-user" password="" roles="nnan"/>`.
 
-After creating the user and role, save and exit the file and restart Tomcat for the changes to take effect: `sudo service tomcat7 restart`
+After creating the user and role, save and exit the file and restart Tomcat for the changes to take effect: `sudo service tomcat10 restart`
 
 ## Restrict Access to /eaditor/admin in Orbeon
 Now that we have created a new 'eaditor-admin' role in Tomcat, we can now restrict access to the administrative backend of EADitor through Orbeon's web.xml following the standard Tomcat protocol.
 
-Edit `/var/lib/tomcat7/webapps/orbeon/WEB-INF/web.xml` and scroll to the bottom of the file. We will place authentication instructions above the session-config element. After saving web.xml, restart Tomcat.
+Edit `/var/lib/tomcat10/webapps/orbeon/WEB-INF/web.xml` and scroll to the bottom of the file. We will place authentication instructions above the session-config element. After saving web.xml, restart Tomcat.
 
     <security-constraint>
         <web-resource-collection>
