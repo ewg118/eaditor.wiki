@@ -15,7 +15,7 @@ Several minor configurations need to be applied to Orbeon.
   * Save the file.
   * Ensure the file is readable by tomcat, e.g., `chown tomcat:tomcat orbeon.xml`
 * Restore two jar files that are necessary for performing XQuery on eXist-db.
-  * **Following the next step, after cloning Numishare from Github:** `cp /usr/local/projects/numishare/vendor/exist-xqj-api-1.0.1/*.jar /var/lib/tomcat10/webapps/orbeon/WEB-INF/lib`
+  * **Following the next step, after cloning EADitor from Github:** `cp /usr/local/projects/eaditor/vendor/exist-xqj-api-1.0.1/*.jar /var/lib/tomcat10/webapps/orbeon/WEB-INF/lib`
   * `cd /var/lib/tomcat10/webapps/orbeon/WEB-INF/lib` and then `chown tomcat:tomcat *.jar` to change permissions of these jars.
 * Set the plain theme:
   * Edit $TOMCAT_HOME/webapps/orbeon/WEB-INF/resources/config/properties-local.xml.template, insert within `<properties>`:
